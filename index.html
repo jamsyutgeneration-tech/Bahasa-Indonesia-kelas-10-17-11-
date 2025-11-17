@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soal Bahasa Indonesia Kelas 10 - Ka Ahmad</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;max-width:900px;margin:20px auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:1.4rem;margin:0}
+    .meta{margin-top:8px}
+    .question{border:1px solid #eee;padding:12px;margin:12px 0;border-radius:8px}
+    .qtext{font-weight:600}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:#2563eb;color:white}
+    .result{padding:12px;border-radius:8px;margin-top:12px}
+    .correct{background:#daf7e3}
+    .wrong{background:#ffe3e3}
+    footer{margin-top:20px;font-size:0.9rem;color:#444}
+    label{display:block;margin:6px 0;cursor:pointer}
+    input[type="text"]{padding:8px;width:100%;box-sizing:border-box;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Soal Bahasa Indonesia - Kelas 10</h1>
+      <div class="meta">Nama: <input id="nama" type="text" placeholder="Tulis nama kamu"> Kelas: <input id="kelas" type="text" placeholder="contoh: X IPA 1" style="width:160px"></div>
+    </div>
+    <div style="text-align:right">
+      <div>Dibuat oleh Ka Ahmad</div>
+      <small>Kurikulum Merdeka — Jumlah soal: 15 (Pilihan Ganda)</small>
+    </div>
+  </header>
+
+  <main id="main">
+  </main>
+
+  <div style="text-align:center;">
+    <button class="btn btn-primary" id="submitBtn">Kirim dan Lihat Nilai</button>
+  </div>
+
+  <div id="scoreArea"></div>
+
+  <footer>
+    <p>Petunjuk: Pilih satu jawaban terbaik untuk setiap soal lalu tekan tombol "Kirim dan Lihat Nilai". Nilai akan muncul langsung di layar.</p>
+  </footer>
+
+  <script>
+    const soal = [
+      {q: "1. Bacalah kutipan singkat berikut.\n\n\"Sore itu angin berhembus sejuk, dan daun-daun bergemerisik seperti menyanyikan lagu perpisahan.\"\n\nKalimat tersebut mengandung majas…", a:"Metafora", b:"Simile (persandingan)", c:"Personifikasi", d:"Hiperbola", ans:"c"},
+      {q: "2. Pilih kalimat yang menggunakan ejaan yang benar:", a:"Dia pergi ke sekolah pada jam 07.30 pagi.", b:"Dia pergi ke sekolah pada jam 7.30 pagi.", c:"Dia pergi ke sekolah pada jam 07.30 pagi siang.", d:"Dia pergi ke sekolah pada jam 7:30 pagi.", ans:"b"},
+      {q: "3. Antonim (lawan kata) dari kata 'meningkat' adalah…", a:"menurun", b:"menguat", c:"memperbaiki", d:"melonjak", ans:"a"},
+      {q: "4. Kalimat efektif adalah kalimat yang…", a:"panjang dan berulang-ulang", b:"jelas, singkat, dan padat", c:"mengandung banyak anak kalimat", d:"berisi kata-kata sulit agar terlihat ilmiah", ans:"b"},
+      {q: "5. Fungsi paragraf pembuka pada teks eksposisi adalah…", a:"menjelaskan langkah-langkah teknis", b:"mengemukakan pendapat penulis saja", c:"memperkenalkan topik dan memberi gambaran umum", d:"membuat pembaca bingung", ans:"c"},
+      {q: "6. Pilih kalimat yang menggunakan tanda baca koma (,) secara tepat:", a:"Budi, Andi dan Sari pergi ke pasar.", b:"Budi Andi, dan Sari pergi ke pasar.", c:"Budi, Andi, dan Sari pergi ke pasar.", d:"Budi Andi dan Sari, pergi ke pasar.", ans:"c"},
+      {q: "7. Bacalah kutipan opini singkat berikut.\n\n\"Pendidikan karakter seharusnya menjadi prioritas karena membentuk sikap anak sejak dini.\"\n\nPernyataan tersebut termasuk jenis teks…", a:"narasi", b:"deskripsi", c:"opini/argumentasi", d:"anecdote", ans:"c"},
+      {q: "8. Kata 'berkelanjutan' dalam kalimat \"Pembangunan berkelanjutan perlu didorong\" memiliki makna…", a:"tidak pernah berhenti", b:"dilakukan secara berurutan", c:"dilakukan secara terus menerus dengan memperhatikan lingkungan", d:"dilakukan oleh pemerintah saja", ans:"c"},
+      {q: "9. Perhatikan kalimat: 'Mereka telah menyelesaikan tugas sebelum guru datang.' Kata 'telah' menunjukkan aspek waktu…", a:"masa depan", b:"masa lampau (perfect) selesai sebelum waktu lain)", c:"kebiasaan", d:"perintah", ans:"b"},
+      {q: "10. Pilih kata baku dari pilihan berikut:", a:"aktual", b:"aktualisasi", c:"aktualisai", d:"aktulisasi", ans:"b"},
+      {q: "11. Dalam teks cerita pendek, klimaks biasanya terletak pada bagian…", a:"orientasi", b:"komplikasi", c:"resolusi", d:"evaluasi", ans:"b"},
+      {q: "12. Kalimat tanya yang benar secara tata bahasa:", a:"Apakah kamu sudah makan?", b:"Kamu sudah makan?", c:"Sudahkah kamu makan?", d:"Adakah kamu sudah makan?", ans:"c"},
+      {q: "13. Pilih padanan kata yang tepat: 'menggugah' paling dekat artinya dengan…", a:"membosankan", b:"menyentuh perasaan", c:"menghapus", d:"meninggalkan", ans:"b"},
+      {q: "14. Unsur yang tidak lazim ditemukan pada teks deskripsi adalah…", a:"rincian ciri fisik", b:"penilaian subjektif penulis", c:"organisasi berdasarkan ruang", d:"bahasa kiasan untuk memperjelas", ans:"b"},
+      {q: "15. Pilihlah kalimat langsung yang ditulis dengan tanda kutip dan tanda baca benar:", a:"Dia berkata, Saya tidak setuju.", b:"Dia berkata: \"Saya tidak setuju.\"", c:"Dia berkata \"Saya tidak setuju\".", d:"Dia berkata; \"Saya tidak setuju.\"", ans:"b"}
+    ];
+
+    const main = document.getElementById('main');
+
+    function renderSoal(){
+      soal.forEach((s, idx) =>{
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `<div class="qtext">${s.q.replace(/\n/g,'<br>')}</div>
+          <div class="options">
+            <label><input type='radio' name='q${idx}' value='a'> A. ${s.a}</label>
+            <label><input type='radio' name='q${idx}' value='b'> B. ${s.b}</label>
+            <label><input type='radio' name='q${idx}' value='c'> C. ${s.c}</label>
+            <label><input type='radio' name='q${idx}' value='d'> D. ${s.d}</label>
+          </div>`;
+        main.appendChild(div);
+      })
+    }
+
+    function grade(){
+      const nama = document.getElementById('nama').value.trim() || '---';
+      const kelas = document.getElementById('kelas').value.trim() || '---';
+      let score = 0;
+      const detail = [];
+
+      soal.forEach((s, idx) =>{
+        const chosen = document.querySelector(`input[name=q${idx}]:checked`);
+        const val = chosen ? chosen.value : null;
+        const isCorrect = val === s.ans;
+        if(isCorrect) score += 1;
+        detail.push({idx: idx+1, chosen: val, correct: s.ans, isCorrect});
+      });
+
+      const percent = Math.round((score / soal.length) * 100);
+
+      const scoreArea = document.getElementById('scoreArea');
+      scoreArea.innerHTML = '';
+      const header = document.createElement('div');
+      header.className = 'result';
+      header.innerHTML = `<strong>Nama:</strong> ${nama} &nbsp;&nbsp; <strong>Kelas:</strong> ${kelas} <br><strong>Nilai:</strong> ${score} / ${soal.length} (${percent}%)`;
+      scoreArea.appendChild(header);
+
+      detail.forEach(d =>{
+        const el = document.createElement('div');
+        el.className = d.isCorrect ? 'result correct' : 'result wrong';
+        el.innerHTML = `Soal ${d.idx}: Jawaban kamu = ${d.chosen || '—'} | Kunci = ${d.correct} ${d.isCorrect ? '✅' : '❌'}`;
+        scoreArea.appendChild(el);
+      });
+
+      scoreArea.scrollIntoView({behavior:'smooth'});
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', grade);
+    renderSoal();
+  </script>
+</body>
+</html>
